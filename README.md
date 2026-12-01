@@ -6,3 +6,4 @@
 ## 2023: Rust
 ## 2024: Kotlin
 ## 2025: TypeScript + Effect
+## 2026: F#

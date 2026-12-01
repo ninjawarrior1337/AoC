@@ -1,0 +1,9 @@
+{
+  "lsp": {
+    "fsautocomplete": {
+      "settings": {
+        "fsac_custom_path": "/home/ninjawarrior1337/.local/share/zed/extensions/work/fsharp/fsautocomplete_0.87.0/tools/net10.0/any/fsautocomplete.dll"
+      }
+    }
+  }
+}
