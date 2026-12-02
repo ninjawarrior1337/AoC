@@ -1,6 +1,5 @@
 namespace Days
 
-open System
 open Utils
 
 module D1 =
@@ -15,7 +14,7 @@ module D1 =
     let p1 = solver Seq.sortByDescending
     let p2 = solver Seq.sortBy
 
-    let run () =
+    let run: Run =
         let lines = Utils.readLines "inputs/d1.txt"
         let parse x = Seq.choose (tryParseInt >> Result.toOption) x
 

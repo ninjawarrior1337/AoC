@@ -7,7 +7,9 @@
 
   <ItemGroup>
     <Compile Include="./Utils/Utils.fs" />
+    <Compile Include="./Days/RunType.fs" />
     <Compile Include="./Days/D1.fs" />
+    <Compile Include="./Days/D2.fs" />
     <Compile Include="./Days/Days.fs" />
     <Compile Include="Program.fs" />
   </ItemGroup>

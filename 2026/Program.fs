@@ -10,9 +10,9 @@ let main argv =
     | [| day |] when Int32.Parse day > 0 ->
         let res = day |> Int32.Parse |> Days.Runner.runDay
         match res with
-        | Some v ->
-            printfn "%A" res
+        | Ok v ->
+            printfn "%A" v
             0
-        | None ->
+        | Error v ->
             1
     | _ -> 1

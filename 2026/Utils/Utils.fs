@@ -12,6 +12,9 @@ let readLines f =
     | f when File.Exists f -> Ok (File.ReadLines f)
     | _ -> Error ReadLinesError
 
+let readFirstLine f =
+    readLines f |> Result.map Seq.head
+
 let tryParseInt (x: string) =
     match Int32.TryParse x with
     | true, n -> Ok n
