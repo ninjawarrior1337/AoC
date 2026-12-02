@@ -1,30 +1,26 @@
 namespace Days
 
 open System
+open Utils
 
 module D1 =
-    type SolveType =
-        | Most
-        | Least
-
-    let solver (t: SolveType) x =
-        let fn =
-            match t with
-            | Most -> Seq.rev
-            | Least -> id
+    let solver sorter x =
         x
         |> Seq.countBy id
-        |> Seq.sortBy snd
-        |> fn
-        |> Seq.take 3
+        |> sorter snd
+        |> Seq.truncate 3
         |> Seq.map fst
         |> Seq.reduce (*)
 
-    let p1 = solver Most
-    let p2 = solver Least
+    let p1 = solver Seq.sortByDescending
+    let p2 = solver Seq.sortBy
 
-    let run =
+    let run () =
         let lines = Utils.readLines "inputs/d1.txt"
-        let solve fn a = a |> Seq.map Int32.Parse |> fn
+        let parse x = Seq.choose (tryParseInt >> Result.toOption) x
 
-        Option.map (fun l -> solve p1 l, solve p2 l) lines
+        Result.map
+            (fun l ->
+                let data = parse l |> Seq.toList
+                p1 data, p2 data)
+            lines

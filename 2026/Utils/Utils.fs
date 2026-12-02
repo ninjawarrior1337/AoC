@@ -1,8 +1,18 @@
 module Utils
 
+open System
 open System.IO
+
+type UtilsError =
+    | TryParseError
+    | ReadLinesError
 
 let readLines f =
     match f with
-    | f when File.Exists f -> Some (File.ReadLines f)
-    | _ -> None
+    | f when File.Exists f -> Ok (File.ReadLines f)
+    | _ -> Error ReadLinesError
+
+let tryParseInt (x: string) =
+    match Int32.TryParse x with
+    | true, n -> Ok n
+    | _ -> Error TryParseError
